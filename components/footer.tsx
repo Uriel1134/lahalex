@@ -30,6 +30,14 @@ const socialIcons = [
   },
 ];
 
+const otherSites = [
+  { label: "lahacademia.com", href: "https://lahacademia.com" },
+  { label: "lahakim.com", href: "https://lahakim.com" },
+  { label: "gabonlivres.com", href: "https://gabonlivres.com" },
+  { label: "lahatheque.com", href: "https://lahatheque.com" },
+  { label: "kultutv.bj", href: "https://kultutv.bj" },
+];
+
 function ContactIcon({ children }: { children: React.ReactNode }) {
   return (
     <div
@@ -249,7 +257,24 @@ export function Footer() {
           
 
           <div>
-            <h4 className="font-gobold text-sm mb-1 uppercase">SUIVEZ-NOUS SUR</h4>
+            <h4 className="font-gobold text-sm mb-1 uppercase">NOS AUTRES SITES</h4>
+
+            <ul className="space-y-0.5 text-sm font-sf-pro">
+              {otherSites.map((site) => (
+                <li key={site.href}>
+                  <a
+                    href={site.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:opacity-70"
+                  >
+                    {site.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <h4 className="font-gobold text-sm mt-3 mb-1 uppercase">SUIVEZ-NOUS SUR</h4>
 
             <div className="flex space-x-2">
               {socialIcons.map((icon, i) => (
