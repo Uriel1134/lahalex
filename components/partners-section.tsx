@@ -38,11 +38,42 @@ function PartnerLogo({ partner }: { partner: Partner }) {
           src={partner.logo}
           alt={partner.name}
           fill
-          sizes="(min-width: 1024px) 25vw, 50vw"
+          sizes="(min-width: 1024px) 288px, (min-width: 768px) 240px, 176px"
           className="object-contain"
         />
       </div>
     </div>
+  )
+}
+
+/** Une série complète de logos. La copie sert uniquement à boucler sans coupure. */
+function PartnerRow({ isCopy = false }: { isCopy?: boolean }) {
+  return (
+    <ul
+      aria-hidden={isCopy || undefined}
+      className={`flex w-max ${isCopy ? "absolute left-full top-0 motion-reduce:hidden" : ""}`}
+    >
+      {partners.map((partner) => (
+        <li
+          key={partner.name}
+          className="shrink-0 w-44 md:w-60 lg:w-72 mr-4 lg:mr-8"
+        >
+          {partner.href ? (
+            <a
+              href={partner.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={partner.name}
+              tabIndex={isCopy ? -1 : undefined}
+            >
+              <PartnerLogo partner={partner} />
+            </a>
+          ) : (
+            <PartnerLogo partner={partner} />
+          )}
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -62,27 +93,14 @@ export function PartnersSection() {
           NOS PARTENAIRES
         </h2>
 
-        {/* flex-wrap + justify-center : une dernière ligne incomplète reste centrée */}
-        <div className="flex flex-wrap justify-center gap-4 lg:gap-8">
-          {partners.map((partner) => (
-            <div
-              key={partner.name}
-              className="w-[calc(50%-0.5rem)] lg:w-[calc((100%-6rem)/4)]"
-            >
-              {partner.href ? (
-                <a
-                  href={partner.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={partner.name}
-                >
-                  <PartnerLogo partner={partner} />
-                </a>
-              ) : (
-                <PartnerLogo partner={partner} />
-              )}
-            </div>
-          ))}
+        {/* Défilement continu : la piste avance de sa propre largeur (une série), puis
+            la copie placée juste à droite prend le relais. Une série doit donc rester
+            au moins aussi large que le conteneur (4 logos minimum avec ces largeurs). */}
+        <div className="overflow-hidden motion-reduce:overflow-x-auto -my-2 py-2">
+          <div className="carousel-slide relative w-max">
+            <PartnerRow />
+            <PartnerRow isCopy />
+          </div>
         </div>
       </div>
     </section>
