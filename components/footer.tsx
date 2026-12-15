@@ -36,6 +36,7 @@ const otherSites = [
   { label: "gabonlivres.com", href: "https://gabonlivres.com" },
   { label: "lahatheque.com", href: "https://lahatheque.com" },
   { label: "kultutv.bj", href: "https://kultutv.bj" },
+  { label: "lahaeditions.com", href: "https://lahaeditions.com" },
 ];
 
 function ContactIcon({ children }: { children: React.ReactNode }) {
