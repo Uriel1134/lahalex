@@ -21,17 +21,6 @@ const partners: Partner[] = [
     logo: "/images/partenaires/unstim.png",
   },
   { name: "Université de Parakou", logo: "/images/partenaires/universite-parakou.png" },
-  {
-    name: "Ministère des Enseignements Maternel et Primaire",
-    logo: "/images/partenaires/ministere-enseignements-maternel-primaire.png",
-  },
-  {
-    name: "Ministère des Enseignements Secondaire, Technique et de la Formation Professionnelle",
-    logo: "/images/partenaires/ministere-enseignements-secondaire-technique.png",
-  },
-  { name: "UNICEF", logo: "/images/partenaires/unicef.png", background: "#009FD8" },
-  { name: "Vasyvoir Invest", logo: "/images/partenaires/vasyvoir-invest.png" },
-  { name: "FilmAfrik", logo: "/images/partenaires/filmafrik.png", background: "#000000" },
 ]
 
 function PartnerLogo({ partner }: { partner: Partner }) {
